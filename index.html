@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitaraft | Guitar Craftsmanship</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Prata&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e variáveis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --surface: #141414;
+            --surface-light: #1e1e1e;
+            --accent: #c6a43f; /* dourado suave */
+            --accent-glow: rgba(198, 164, 63, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #6c6c6c;
+            --font-heading: 'Prata', serif;
+            --font-body: 'Outfit', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+     
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+            pointer-events: none;
+            opacity: 0.4;
+            z-index: 9999;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(198, 164, 63, 0.2);
+            padding: 1rem 5%;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .logo::after {
+            content: "®";
+            font-size: 0.8rem;
+            position: absolute;
+            top: 0;
+            right: -1rem;
+            color: var(--accent);
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(198, 164, 63, 0.3);
+            border-radius: 50px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            color: var(--text-primary);
+            outline: none;
+            width: 240px;
+            font-weight: 300;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            padding: 0 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .search-box button:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .menu-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .cart-link {
+            background: linear-gradient(135deg, var(--accent) 0%, #b38f3a 100%);
+            color: var(--bg-dark) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(198, 164, 63, 0.3);
+        }
+
+        .cart-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(198, 164, 63, 0.5);
+            background: linear-gradient(135deg, #dbb45c 0%, var(--accent) 100%);
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1550985616-10810253b84d?q=80&w=2000&auto=format&fit=crop') center/cover fixed;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding-left: 8%;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 0.2s;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 0.4s;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 0.6s;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--accent);
+            padding: 0.9rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 0.8s;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 5px 20px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+        }
+
+        .sidebar {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(145deg, var(--surface-light), var(--surface));
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(198,164,63,0.2);
+        }
+
+        .sidebar-header h3 {
+            font-family: var(--font-heading);
+            color: var(--accent);
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-menu {
+            padding: 0.8rem 0;
+        }
+
+        .sidebar-item {
+            display: block;
+            padding: 0.8rem 1.8rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: var(--transition);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(198,164,63,0.05);
+            border-left-color: var(--accent);
+            color: #fff;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .dropdown:hover i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .dropdown:hover .dropdown-content {
+            max-height: 200px;
+        }
+
+        .dropdown-content a {
+            padding-left: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Vitrine de guitarras */
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 400;
+            color: #fff;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .view-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .guitar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .guitar-card {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .guitar-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(198,164,63,0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(198,164,63,0.2);
+        }
+
+        .card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/0.9;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .guitar-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .guitar-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .quick-view {
+            background: var(--accent);
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transform: translateY(20px);
+            transition: transform 0.4s;
+        }
+
+        .guitar-card:hover .quick-view {
+            transform: translateY(0);
+        }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            color: var(--accent);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .add-to-cart-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        footer {
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(198,164,63,0.1);
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box input {
+                width: 100%;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .hero-content {
+                padding-left: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="logo">Guitaraft</div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search instrument...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+        <nav class="menu-bar">
+            <div class="nav-links">
+                <a href="#">Luthier</a>
+                <a href="#">Guitars</a>
+                <a href="#">Accessories</a>
+                <a href="#">Contact</a>
+            </div>
+            <a href="#" class="cart-link" id="cartLink">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartInfo">0 items</span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Craftsmanship & Sound</div>
+            <h1 class="hero-title">Discover the <span>soul</span> of music</h1>
+            <p class="hero-description">Handcrafted guitars with premium woods and custom pickups. The sound you've always dreamed of.</p>
+            <a href="#" class="btn">Explore collection</a>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Categories</h3>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-item">Electric</a>
+                <a href="#" class="sidebar-item">Acoustic</a>
+                <a href="#" class="sidebar-item">Classical</a>
+                <div class="dropdown">
+                    <a href="#" class="sidebar-item">Styles <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" class="sidebar-item">Rock</a>
+                        <a href="#" class="sidebar-item">Metal</a>
+                        <a href="#" class="sidebar-item">Blues</a>
+                        <a href="#" class="sidebar-item">Jazz</a>
+                    </div>
+                </div>
+                <a href="#" class="sidebar-item">Amplifiers</a>
+                <a href="#" class="sidebar-item">Picks</a>
+                <a href="#" class="sidebar-item">Cases</a>
+            </div>
+        </aside>
+
+        <section class="guitar-section">
+            <div class="section-header">
+                <h2>Weekly highlights</h2>
+                <a href="#" class="view-all">View all →</a>
+            </div>
+            <div class="guitar-grid" id="guitarGrid">
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Guitaraft</h4>
+                <p style="color: var(--text-muted); font-weight: 300;">Where tradition meets innovation. Each guitar is a unique masterpiece.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Luthiers</a></li>
+                    <li><a href="#">Showroom</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping & returns</a></li>
+                    <li><a href="#">Appointments</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Subscribe for news and exclusive releases.</p>
+                <div style="display: flex; background: rgba(255,255,255,0.03); border-radius: 50px; overflow: hidden; border: 1px solid rgba(198,164,63,0.2);">
+                    <input type="email" placeholder="Your email" style="background: transparent; border: none; padding: 0.8rem 1.2rem; color: white; flex: 1; outline: none;">
+                    <button style="background: var(--accent); border: none; padding: 0 1.5rem; color: #000; font-weight: 600; cursor: pointer;">OK</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Guitaraft. All rights reserved. Images by <a href="#">Unsplash</a> and <a href="#">Pexels</a>.</p>
+        </div>
+    </footer>
+
+    <script>
+      const products = [
+    { name: 'Custom Shop Red', category: 'Electric', price: 1500, image: 'img/photo-1550985616-10810253b84d.avif' },
+    { name: 'Vintage Sunburst', category: 'Electric', price: 1200, image: 'img/photo-1525201548942-d8732f6617a0.avif' },
+    { name: 'Dreadnought Acoustic', category: 'Acoustic', price: 900, image: 'img/photo-1564186763535-ebb21ef5277f.avif' },
+    { name: 'Flying V Metal', category: 'Electric', price: 2000, image: 'img/photo-1510915361894-db8b60106cb1.avif' },
+    { name: 'Watermelon Quilt', category: 'Electric', price: 3500, image: 'img/pexels-photo-164936.jpg' },
+    { name: 'Classic HSS', category: 'Electric', price: 1800, image: 'img/pexels-photo-3428498.jpg' }
+];
+
+        const guitarGrid = document.getElementById('guitarGrid');
+        const cartInfo = document.getElementById('cartInfo');
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        function renderProducts(filter = '') {
+            guitarGrid.innerHTML = '';
+            const filtered = products.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()));
+
+            if (filtered.length === 0) {
+                guitarGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No instrument found.</p>';
+                return;
+            }
+
+            filtered.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'guitar-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#" class="quick-view">Quick view</a>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-category">${prod.category}</div>
+                        <h3 class="card-title">${prod.name}</h3>
+                        <div class="card-footer">
+                            <span class="card-price">R$ ${prod.price.toLocaleString('pt-BR')}</span>
+                            <button class="add-to-cart-btn" data-product='${JSON.stringify(prod)}'><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+                guitarGrid.appendChild(card);
+            });
+
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const product = JSON.parse(btn.dataset.product);
+                    cartCount++;
+                    cartTotal += product.price;
+                    updateCart();
+                    
+                    btn.style.background = 'var(--accent)';
+                    btn.style.color = '#000';
+                    setTimeout(() => {
+                        btn.style.background = 'transparent';
+                        btn.style.color = '#fff';
+                    }, 200);
+                    
+                    alert(`${product.name} added to cart!`);
+                });
+            });
+        }
+
+        function updateCart() {
+            cartInfo.innerText = `${cartCount} ${cartCount === 1 ? 'item' : 'items'}`;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderProducts(e.target.value);
+        });
+
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
